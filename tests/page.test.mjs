@@ -189,19 +189,20 @@ test('a search stops, says what it knows and resumes', async () => {
   assert.match(await text(page, '#detail'), new RegExp(expected[0].states.toLocaleString('en-GB')));
 });
 
+// Counts processor time rather than the clock, which would also measure
+// whatever else the machine is doing.
 test('the page stays responsive during a search', async () => {
   const { page } = await open('lang=en&art=');
-  const longest = await page.evaluate(async () => {
-    let last = performance.now();
-    let gap = 0;
-    while (document.querySelector('#result').dataset.outcome !== 'holds') {
-      await new Promise(requestAnimationFrame);
-      gap = Math.max(gap, performance.now() - last);
-      last = performance.now();
-    }
-    return gap;
-  });
-  assert.ok(longest < 500, `a frame took ${Math.round(longest)} ms`);
+  const session = await page.context().newCDPSession(page);
+  await session.send('Performance.enable', { timeDomain: 'threadTicks' });
+  const busy = async () => {
+    const { metrics } = await session.send('Performance.getMetrics');
+    return metrics.find(({ name }) => name === 'TaskDuration').value;
+  };
+  const [work, start] = [await busy(), performance.now()];
+  assert.equal(await settled(page), 'holds');
+  const share = (await busy() - work) / ((performance.now() - start) / 1000);
+  assert.ok(share < 0.3, `the page used ${Math.round(share * 100)} % of its thread`);
 });
 
 test('running out of memory gives a partial verdict', async () => {
