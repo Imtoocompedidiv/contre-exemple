@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 import { Checker, PROPERTIES } from '../web/checker.js';
 import { replay, takeStep, initialState } from '../web/raft.js';
+import { mark, tell } from '../web/story.js';
+import { STRINGS } from '../web/strings.js';
 
 const root = new URL('../', import.meta.url);
 const checker = await Checker.load(readFileSync(new URL('site/checker.wasm', root)));
@@ -46,11 +48,19 @@ for (const { name, bounds } of rules) {
   });
 }
 
-test('each property alone gives scenarios that replay', () => {
+test('each property alone gives scenarios that replay and can be told', () => {
   for (const { name, bounds } of rules) {
     for (const goal of PROPERTIES) {
       const report = checker.check({ bounds, struck: [name], goal });
-      if (report.outcome === 'broken') assert.equal(replay(report).at(-1).number, report.length);
+      if (report.outcome !== 'broken') continue;
+      const frames = replay(report);
+      assert.equal(frames.length, report.length);
+      for (const language of ['fr', 'en']) {
+        const told = frames.map((frame) => tell(frame, report.property, language, STRINGS[language].roles));
+        const words = told.flatMap(({ happened, missed, broken }) => [happened, broken ?? '', ...missed.map(({ text }) => text)]);
+        words.push(mark(frames.at(-1).proof, report.property, language));
+        assert.doesNotMatch(words.join(' '), /undefined|null|NaN|S0/, `${name}, ${goal}, ${language}`);
+      }
     }
   }
 });

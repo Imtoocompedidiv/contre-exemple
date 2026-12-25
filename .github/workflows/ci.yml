@@ -10,6 +10,8 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  # New versions bring new lints. This one is known to pass.
+  RUSTUP_TOOLCHAIN: 1.97.1
 
 jobs:
   checker:
@@ -17,10 +19,53 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - run: rustup toolchain install $RUSTUP_TOOLCHAIN --profile minimal --component rustfmt,clippy
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --check
       - run: cargo clippy --release --all-targets -- --deny warnings
       - run: cargo test --release
+
+  page:
+    name: Page
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install $RUSTUP_TOOLCHAIN --profile minimal --target wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: cargo build --release --package contre-exemple
+      - run: npm run build
+      # Native and WebAssembly builds, the independent replay, then the browser.
+      - run: npm test
+
+  tables:
+    name: Published figures
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install $RUSTUP_TOOLCHAIN --profile minimal --target wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: cargo build --release --package contre-exemple
+      - run: npm run build
+      - name: Recompute the table of rules
+        run: ./target/release/contre-exemple table | diff - data/rules.json
+      - name: Check that the bounds hide no shorter scenario
+        run: ./target/release/contre-exemple widen
+      - name: Measure the speed of both builds
+        run: node scripts/speed.mjs --write
+      - name: Compare the README files with the data
+        run: node scripts/readme.mjs --check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: speed
+          path: data/speed.json
 
   tlc:
     name: Agreement with TLC
@@ -28,6 +73,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
+      - run: rustup toolchain install $RUSTUP_TOOLCHAIN --profile minimal
       - uses: Swatinem/rust-cache@v2
       - uses: actions/setup-java@v6
         with:
