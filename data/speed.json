@@ -1,0 +1,18 @@
+[
+ {
+  "machine": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "platform": "win32",
+  "native": {
+   "states": 1173844,
+   "transitions": 8035987,
+   "bytes": 31719424,
+   "seconds": 7.369961999999999
+  },
+  "wasm": {
+   "states": 1173844,
+   "transitions": 8035987,
+   "bytes": 31719424,
+   "seconds": 10.744818100000003
+  }
+ }
+]

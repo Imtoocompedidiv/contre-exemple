@@ -58,10 +58,11 @@ jobs:
         run: ./target/release/contre-exemple table | diff - data/rules.json
       - name: Check that the bounds hide no shorter scenario
         run: ./target/release/contre-exemple widen
-      - name: Measure the speed of both builds
-        run: node scripts/speed.mjs --write
       - name: Compare the README files with the data
         run: node scripts/readme.mjs --check
+      # Last, because it adds this runner to the published machines.
+      - name: Measure the speed of both builds
+        run: node scripts/speed.mjs --write
       - uses: actions/upload-artifact@v7
         with:
           name: speed
