@@ -14,5 +14,21 @@
    "bytes": 31719424,
    "seconds": 10.744818100000003
   }
+ },
+ {
+  "machine": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "linux",
+  "native": {
+   "states": 1173844,
+   "transitions": 8035987,
+   "bytes": 31719424,
+   "seconds": 2.210720399
+  },
+  "wasm": {
+   "states": 1173844,
+   "transitions": 8035987,
+   "bytes": 31719424,
+   "seconds": 2.863008618
+  }
  }
 ]

@@ -39,7 +39,7 @@ La première ligne est le protocole complet. La recherche a parcouru tous les é
 
 **L'article 5 n'est pas nécessaire à la sûreté.** Un candidat qui reçoit un message du leader de son propre mandat doit se retirer. S'il ne le fait pas, il ne peut pas gagner pour autant : une majorité a déjà voté pour ce leader, et l'article 1 interdit à ces serveurs de voter deux fois. La règle préserve la disponibilité, car un candidat qui insiste finit par rouvrir une élection et par renverser un leader qui fonctionne. Ce vérificateur n'examine que la sûreté et répond donc que rien ne se rompt.
 
-**L'article 15 vient d'un vrai bug.** Les changements de serveurs un par un de la [thèse de Diego Ongaro](https://github.com/ongardie/dissertation) pouvaient perdre des entrées validées. Huanchen Zhang a trouvé la faille pendant un projet de cours et [Ongaro l'a annoncée en juillet 2015](https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E) avec le correctif : un leader doit d'abord valider une entrée de son propre mandat. Sans cet article, le vérificateur trouve un scénario à quatre serveurs et deux retraits, l'un des types décrits dans l'annonce.
+**L'article 15 vient d'un vrai bug.** Les changements de serveurs un par un de la [thèse de Diego Ongaro](https://github.com/ongardie/dissertation) pouvaient perdre des entrées validées. Huanchen Zhang a trouvé la faille pendant un projet de cours mené avec Brandon Amos, et [Ongaro l'a annoncée en juillet 2015](https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E) avec le correctif : un leader doit d'abord valider une entrée de son propre mandat. Sans cet article, le vérificateur trouve un scénario à quatre serveurs et deux retraits, l'un des trois cas donnés dans l'annonce.
 
 On peut barrer plusieurs règles à la fois. La page prend alors les bornes de celle dont le scénario est le plus court.
 
@@ -134,6 +134,8 @@ Protocole complet, bornes de la page, les deux réductions, un seul fil d'exécu
 | --- | --- | ---: | ---: | ---: | ---: |
 | 12th Gen Intel Core i5-1235U | native | 7,4 s | 159 000 | 1 090 000 | 30 Mio |
 | 12th Gen Intel Core i5-1235U | WebAssembly dans Node | 10,7 s | 109 000 | 748 000 | 30 Mio |
+| AMD EPYC 9V74 80-Core Processor | native | 2,2 s | 531 000 | 3 635 000 | 30 Mio |
+| AMD EPYC 9V74 80-Core Processor | WebAssembly dans Node | 2,9 s | 410 000 | 2 807 000 | 30 Mio |
 <!-- end of speed -->
 
 Le portable faisait autre chose pendant les mesures. L'autre machine est un serveur de GitHub Actions. Dans un navigateur sur le portable, chaque contre-exemple du premier tableau est arrivé en moins de deux secondes, et le protocole complet en a demandé une dizaine.

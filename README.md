@@ -39,7 +39,7 @@ The first row is the full protocol. The search visited every state within those 
 
 **Article 5 is not needed for safety.** A candidate that hears from the leader of its own term should withdraw. If it does not, it still cannot win: a majority has already voted for that leader, and article 1 forbids those servers to vote twice. The rule keeps the cluster available, because a candidate that persists ends up calling another election and unseating a leader that works. This checker looks at safety only, so it reports that nothing breaks.
 
-**Article 15 comes from a real bug.** The single-server membership changes of [Diego Ongaro's dissertation](https://github.com/ongardie/dissertation) could lose committed entries. The flaw was found by Huanchen Zhang during a class project and [announced by Ongaro in July 2015](https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E) with the fix: a leader must first commit an entry of its own term. Without that article, the checker finds a scenario with four servers and two removals, one of the kinds described in the announcement.
+**Article 15 comes from a real bug.** The single-server membership changes of [Diego Ongaro's dissertation](https://github.com/ongardie/dissertation) could lose committed entries. The flaw was found by Huanchen Zhang during a class project with Brandon Amos and [announced by Ongaro in July 2015](https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E) with the fix: a leader must first commit an entry of its own term. Without that article, the checker finds a scenario with four servers and two removals, one of the three cases given in the announcement.
 
 Several rules can be struck out together. The page then uses the bounds of the one whose scenario is the shortest.
 
@@ -134,6 +134,8 @@ Full protocol, bounds of the page, both reductions, one thread, best of three ru
 | --- | --- | ---: | ---: | ---: | ---: |
 | 12th Gen Intel Core i5-1235U | native | 7.4 s | 159,000 | 1,090,000 | 30 MiB |
 | 12th Gen Intel Core i5-1235U | WebAssembly in Node | 10.7 s | 109,000 | 748,000 | 30 MiB |
+| AMD EPYC 9V74 80-Core Processor | native | 2.2 s | 531,000 | 3,635,000 | 30 MiB |
+| AMD EPYC 9V74 80-Core Processor | WebAssembly in Node | 2.9 s | 410,000 | 2,807,000 | 30 MiB |
 <!-- end of speed -->
 
 The laptop was doing other work during the measurements. The other machine is a GitHub Actions runner. In a browser on the laptop, every counterexample of the first table arrived in less than two seconds and the full protocol took about ten.
