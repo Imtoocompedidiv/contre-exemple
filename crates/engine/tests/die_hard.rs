@@ -63,6 +63,7 @@ fn sixteen_states_are_reachable() {
     assert_eq!(progress.expanded, 16);
     assert_eq!(progress.transitions, 96);
     assert_eq!(explorer.level_sizes().iter().sum::<usize>(), 16);
+    assert_eq!(explorer.level_sizes().len(), explorer.progress().depth as usize + 1);
 }
 
 #[test]

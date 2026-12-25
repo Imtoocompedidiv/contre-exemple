@@ -109,7 +109,8 @@ impl<M: Model> Explorer<M> {
     /// Distinct states at each distance from the initial state. The last level
     /// is partial while the search is running.
     pub fn level_sizes(&self) -> &[usize] {
-        &self.level_sizes
+        // Reaching the end of the last level opened an empty one.
+        self.level_sizes.strip_suffix(&[0]).unwrap_or(&self.level_sizes)
     }
 
     pub fn progress(&self) -> Progress {

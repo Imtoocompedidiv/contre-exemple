@@ -94,8 +94,8 @@ impl Raft {
         let mut commit = leader.commit;
         for index in leader.commit + 1..=leader.log.len() {
             let mut holders = Servers::default();
-            for o in 0..self.servers() {
-                if o == s || leader.matched[o] >= index {
+            for (o, &matched) in leader.matched.iter().enumerate() {
+                if o == s || matched >= index {
                     holders.add(o);
                 }
             }

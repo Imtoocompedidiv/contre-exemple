@@ -167,10 +167,10 @@ fn shortest(
 }
 
 fn table() -> Result<(), String> {
-    println!("[");
     let struck_sets =
         std::iter::once(Rules::default()).chain(Rule::ALL.map(|rule| Rules::default().with(rule)));
-    for (k, struck) in struck_sets.enumerate() {
+    let mut rows = Vec::new();
+    for struck in struck_sets {
         let bounds = presets::bounds_for_all(struck);
         let (length, explorer) = shortest(bounds, struck, Properties::DATA)?;
         let mut each = Vec::new();
@@ -179,18 +179,17 @@ fn table() -> Result<(), String> {
             each.push(format!(r#""{}":{}"#, property.name(), number_or_null(length)));
         }
         let (_, whole) = shortest(bounds, struck, Properties::NONE)?;
-        println!(
-            r#"{}{{"struck":{},"bounds":{},"length":{},"states":{},"reachable":{},"properties":{{{}}}}}"#,
-            if k == 0 { "" } else { "," },
+        rows.push(format!(
+            r#"{{"struck":{},"bounds":{},"length":{},"states":{},"reachable":{},"properties":{{{}}}}}"#,
             struck.iter().next().map_or("null".into(), |rule| format!("\"{}\"", rule.name())),
             json::bounds(&bounds),
             number_or_null(length),
             explorer.progress().states,
             whole.progress().states,
             each.join(","),
-        );
+        ));
     }
-    println!("]");
+    println!("[\n{}\n]", rows.join(",\n"));
     Ok(())
 }
 
