@@ -1,0 +1,13 @@
+[package]
+name = "contre-exemple-wasm"
+description = "WebAssembly entry points, written by hand"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+engine = { path = "../engine" }
+raft = { path = "../raft" }

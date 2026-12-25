@@ -1,0 +1,10 @@
+[package]
+name = "contre-exemple"
+description = "Command line for the Raft model checker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+engine = { path = "../engine" }
+raft = { path = "../raft" }
