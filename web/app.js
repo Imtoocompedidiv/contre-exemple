@@ -16,7 +16,6 @@ const LIMITS = {
   restarts: [0, 3],
   duplicates: [0, 3],
 };
-const NARROW = 760;
 
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -401,7 +400,7 @@ function showLevels() {
   if (!levels) return $('chart').replaceChildren();
   const words = t();
   const host = $('chart').querySelector('.levels-host') ?? h('div', { className: 'levels-host' });
-  drawLevels(host, levels, { texts: words, width: roomy(), vertical: roomy() < NARROW });
+  drawLevels(host, levels, { texts: words, width: roomy() });
   const peak = Math.max(...levels);
   $('chart').replaceChildren(
     h('h3', {}, words.frontier),
@@ -448,7 +447,7 @@ function layOut() {
   const { property } = search.report;
   const { proof } = frames.at(-1);
   const note = mark(proof, property, state.language);
-  diagram.draw(frames, { note, proof, property, width: roomy(), vertical: roomy() < NARROW });
+  diagram.draw(frames, { note, proof, property, width: roomy() });
 }
 
 function showReader() {

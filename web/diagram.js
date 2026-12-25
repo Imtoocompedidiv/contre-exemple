@@ -70,6 +70,8 @@ function readFrames(frames) {
 
 const TRACK = 16;
 const BAR = 13;
+// Horizontal layout: room for the names, room for the note, narrowest step.
+const [EDGE, TAIL, NARROWEST] = [46, 146, 28];
 
 // Sizes along the time axis (edge, step, tail) and across it (lead, then one
 // lane per server: some room, the rail, more room, the tracks).
@@ -81,10 +83,9 @@ function measure({ servers, lines, steps }, vertical, width) {
     const lane = Math.max(depth + 10, (width - lead - 4) / servers.length);
     return { before, after, lead, lane, edge: 34, step: 46, tail: 60, breadth: lead + lane * servers.length };
   }
-  const [edge, tail] = [46, 150];
   const lane = Math.max(depth + 30, 102);
-  const step = Math.min(92, Math.max(34, (width - edge - tail) / steps));
-  return { before, after, lead, lane, edge, step, tail, breadth: lead + lane * servers.length };
+  const step = Math.min(92, (width - EDGE - TAIL) / steps);
+  return { before, after, lead, lane, edge: EDGE, step, tail: TAIL, breadth: lead + lane * servers.length };
 }
 
 export class Diagram {
@@ -96,9 +97,11 @@ export class Diagram {
     this.onStep = onStep;
   }
 
-  draw(frames, { note, proof, property, vertical, width }) {
+  // Time runs downwards when the steps would not fit side by side.
+  draw(frames, { note, proof, property, width }) {
     this.frames = frames;
     this.data = readFrames(frames);
+    const vertical = width < EDGE + frames.length * NARROWEST + TAIL;
     this.vertical = vertical;
     this.size = measure(this.data, vertical, width);
     const { edge, step, tail, breadth } = this.size;
@@ -403,8 +406,8 @@ function ellipse(x, y, rx, ry) {
 }
 
 // The number of distinct states at each distance from the start.
-export function drawLevels(host, levels, { texts, width, vertical }) {
-  const height = vertical ? 260 : 300;
+export function drawLevels(host, levels, { texts, width }) {
+  const height = 300;
   const base = height - 34;
   const left = 8;
   const columns = Math.max(levels.length, 12);

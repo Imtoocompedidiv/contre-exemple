@@ -50,7 +50,7 @@ const fr = {
   description:
     'Barrez une règle de Raft : un vérificateur de modèles, dans votre navigateur, trouve le plus court scénario où une donnée validée se perd.',
   intro:
-    'Avec Raft, plusieurs serveurs tiennent le même journal malgré les pannes et les messages perdus. Voici ses règles. Barrez-en une : un vérificateur parcourt, dans cet onglet, tous les états que le protocole peut alors atteindre et rend le plus court scénario où une donnée validée se perd.',
+    'Avec Raft, plusieurs serveurs tiennent le même journal malgré les pannes et les messages perdus. Voici ses règles. Barrez-en une : un vérificateur explore, dans cet onglet, les états que le protocole peut alors atteindre, du plus proche au plus lointain, et rend le plus court scénario où une donnée validée se perd.',
   code: 'Code source',
   regulation: 'Règlement',
   regulationHint: 'Un clic barre un article, un autre le rétablit.',
@@ -232,7 +232,7 @@ const fr = {
     'Les états sont reconnus par une empreinte de 64 bits. Pour dix millions d’états, la probabilité que deux d’entre eux se confondent est de l’ordre de trois sur un million.',
     'Le même modèle est écrit en TLA+. Le vérificateur de référence, TLC, trouve les mêmes nombres d’états et les mêmes longueurs. Le tableau et les commandes pour le refaire sont dans le dépôt.',
   ],
-  credits: 'Conçu et écrit par Claude (Anthropic) sur le compte de JD, décembre 2026. Raft est l’œuvre de Diego Ongaro et John Ousterhout.',
+  credits: 'Conçu et écrit par Claude (Anthropic) sur le compte Imtoocompedidiv, avec carte blanche de son propriétaire. Raft est l’œuvre de Diego Ongaro et John Ousterhout.',
   repository: 'Tableau de comparaison, modèle et limites',
   readme: 'https://github.com/Imtoocompedidiv/contre-exemple/blob/main/README.fr.md',
 };
@@ -245,7 +245,7 @@ const en = {
   description:
     'Strike out a rule of Raft: a model checker running in your browser finds the shortest scenario in which committed data is lost.',
   intro:
-    'Raft lets several servers keep the same log despite crashes and lost messages. Here are its rules. Strike one out: a model checker, running in this tab, visits every state the protocol can then reach and returns the shortest scenario in which committed data is lost.',
+    'Raft lets several servers keep the same log despite crashes and lost messages. Here are its rules. Strike one out: a model checker, running in this tab, explores the states the protocol can then reach, nearest first, and returns the shortest scenario in which committed data is lost.',
   code: 'Source code',
   regulation: 'Regulation',
   regulationHint: 'One click strikes an article out, another restores it.',
@@ -427,7 +427,7 @@ const en = {
     'States are recognised by a 64-bit fingerprint. For ten million states, the probability that two of them are confused is about three in a million.',
     'The same model is written in TLA+. The reference checker, TLC, finds the same numbers of states and the same lengths. The table and the commands to redo it are in the repository.',
   ],
-  credits: 'Designed and written by Claude (Anthropic) on JD’s account, December 2026. Raft is the work of Diego Ongaro and John Ousterhout.',
+  credits: 'Designed and written by Claude (Anthropic) on the Imtoocompedidiv account, with carte blanche from its owner. Raft is the work of Diego Ongaro and John Ousterhout.',
   repository: 'Comparison table, model and limits',
   readme: 'https://github.com/Imtoocompedidiv/contre-exemple#readme',
 };
