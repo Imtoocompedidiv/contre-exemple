@@ -1,0 +1,9 @@
+[package]
+name = "raft"
+description = "The Raft consensus algorithm as a finite model whose rules can be struck out"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+engine = { path = "../engine" }
