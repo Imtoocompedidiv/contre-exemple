@@ -6,9 +6,9 @@
 //   node scripts/tlc.mjs --only <text>   cases whose name contains the text
 //   node scripts/tlc.mjs --write         also save the results in data/tlc.json
 //
-// JAVA_HEAP (default 1g) and TLC_WORKERS (default 1) tune the runs. Searches for
-// a shortest scenario always use one worker: TLC only guarantees a minimal
-// length in that case.
+// JAVA_HEAP (default 1g) sets the memory of each run. TLC always gets a single
+// worker: with several, it does not guarantee a minimal length, and the depth it
+// reports for a whole state space can vary from one run to the next.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
@@ -85,9 +85,8 @@ function runTlc(jar, test) {
   const folder = mkdtempSync(join(tmpdir(), 'tlc-'));
   copyFileSync(join(root, 'tla', 'Raft.tla'), join(folder, 'Raft.tla'));
   writeFileSync(join(folder, 'Raft.cfg'), configuration(test));
-  const workers = test.looksFor === 'scenario' ? '1' : (process.env.TLC_WORKERS ?? '1');
   const flags = [`-Xmx${process.env.JAVA_HEAP ?? '1g'}`, '-XX:+UseParallelGC', '-cp', jar, 'tlc2.TLC'];
-  const { stdout } = spawnSync('java', [...flags, '-workers', workers, '-deadlock', 'Raft'], {
+  const { stdout } = spawnSync('java', [...flags, '-workers', '1', '-deadlock', 'Raft'], {
     cwd: folder,
     encoding: 'utf8',
     maxBuffer: 1 << 28,
