@@ -85,6 +85,20 @@ test('striking each rule gives the expected verdict', async () => {
   assert.deepEqual(errors, []);
 });
 
+test('with several rules struck out, the page looks for the scenario found soonest', async () => {
+  const { page, errors } = await open('lang=en&art=1,15');
+  assert.equal(await settled(page), 'broken');
+  assert.match(await text(page, '#verdict'), /^Without articles\s1 and\s15, .* in 14\ssteps\.$/);
+  assert.match(await text(page, '#result'), /Article\s15, also struck out, plays no part in this scenario/);
+  // Removals are part of the known scenario against article 15 only.
+  assert.doesNotMatch(await text(page, '#settings summary'), /removal/);
+  // Another guarantee calls for other bounds.
+  await page.goto(`${address}#lang=en&art=2,9&goal=log-matching`);
+  await page.waitForFunction(() => /articles\s2 and\s9/.test(document.querySelector('#verdict').textContent));
+  assert.match(await text(page, '#verdict'), /in 7\ssteps\.$/);
+  assert.deepEqual(errors, []);
+});
+
 test('the keyboard and the buttons move through the steps', async () => {
   const { page, errors } = await open('lang=en&art=2');
   await settled(page);

@@ -72,6 +72,8 @@ const TRACK = 16;
 const BAR = 13;
 // Horizontal layout: room for the names, room for the note, narrowest step.
 const [EDGE, TAIL, NARROWEST] = [46, 146, 28];
+// How far the rails go on after the last step.
+const PAST = 24;
 
 // Sizes along the time axis (edge, step, tail) and across it (lead, then one
 // lane per server: some room, the rail, more room, the tracks).
@@ -81,10 +83,10 @@ function measure({ servers, lines, steps }, vertical, width) {
   const lead = vertical ? 34 : 30;
   if (vertical) {
     const lane = Math.max(depth + 10, (width - lead - 4) / servers.length);
-    return { before, after, lead, lane, edge: 34, step: 46, tail: 60, breadth: lead + lane * servers.length };
+    return { before, after, lead, lane, edge: 34, step: 46, tail: 66, breadth: lead + lane * servers.length };
   }
   const lane = Math.max(depth + 30, 102);
-  const step = Math.min(92, (width - EDGE - TAIL) / steps);
+  const step = Math.min(120, (width - EDGE - TAIL) / steps);
   return { before, after, lead, lane, edge: EDGE, step, tail: TAIL, breadth: lead + lane * servers.length };
 }
 
@@ -199,8 +201,8 @@ export class Diagram {
   }
 
   drawServer(s) {
-    const end = this.data.steps + (this.vertical ? 0.5 : 0.35);
-    const span = ({ from, to }) => [this.along(from), this.along(to > this.data.steps ? end : to)];
+    const { steps } = this.data;
+    const span = ({ from, to }) => [this.along(from), to > steps ? this.along(steps) + PAST : this.along(to)];
 
     for (const run of this.data.roles[s]) {
       const [from, to] = span(run);
@@ -233,11 +235,11 @@ export class Diagram {
     // The label is repeated when the entry becomes committed.
     const continued = previous?.value && same(previous.value.entry, entry) && previous.value.committed === committed;
     if (continued) return;
-    const place = this.vertical ? [from + 11, middle] : [from + 4, middle + 4];
-    this.text('tracks', ...place, entryLabel(entry), {
-      class: `letter ${kind} ${committed ? 'committed' : 'stored'}`,
-      'text-anchor': this.vertical ? 'middle' : 'start',
-    });
+    const letter = { class: `letter ${kind} ${committed ? 'committed' : 'stored'}` };
+    if (!this.vertical) this.text('tracks', from + 4, middle + 4, entryLabel(entry), letter);
+    else if ('client' in entry) this.text('tracks', from + 11, middle, entryLabel(entry), { ...letter, 'text-anchor': 'middle' });
+    // A removal is wider than the bar and follows its direction.
+    else this.text('tracks', 0, 0, entryLabel(entry), { ...letter, transform: `translate(${middle - 4} ${from + 4}) rotate(90)` });
   }
 
   drawMessage({ message, sentAt, arrivals }) {

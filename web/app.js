@@ -41,7 +41,7 @@ const state = {
   step: null, // step asked for by a link, until its scenario arrives
 };
 
-let presets = null; // bounds that expose each rule, from the checker
+let known = null; // for each rule, the bounds that expose it and the lengths found there
 let search = { run: 0, phase: 'loading', struck: [], goal: 'data', report: null };
 let scenario = null; // { frames, step } of the scenario on display
 let playing = null;
@@ -85,8 +85,17 @@ const inRange = (name, value) => Number.isInteger(value) && value >= LIMITS[name
 
 function bounds() {
   if (state.manual) return state.manual;
-  const wanted = state.struck.length ? state.struck.map((rule) => presets.rules[rule]) : [presets.intact];
-  return Object.fromEntries(BOUNDS.map((name) => [name, Math.max(...wanted.map((preset) => preset[name]))]));
+  // With several rules, the scenario that is found soonest is enough.
+  const [easiest] = known
+    .filter(({ struck }) => (state.struck.length ? state.struck.includes(struck) : !struck))
+    .sort((a, b) => expected(a) - expected(b));
+  return easiest.bounds;
+}
+
+function expected({ length, properties }) {
+  if (state.goal === 'data') return length ?? 99;
+  const lengths = state.goal === 'all' ? Object.values(properties) : [properties[state.goal]];
+  return Math.min(...lengths.map((found) => found ?? 99));
 }
 
 // Search.
@@ -329,7 +338,7 @@ function tooNarrow(struck) {
   const words = t();
   if (!state.manual || state.goal !== 'data') return null;
   for (const rule of struck.filter((name) => !words.why[name])) {
-    const needed = presets.rules[rule];
+    const needed = known.find(({ struck: name }) => name === rule).bounds;
     const short = BOUNDS.filter((name) => state.manual[name] < needed[name]);
     if (!short.length) continue;
     const needs = describeBounds(Object.fromEntries(short.map((name) => [name, needed[name]])));
@@ -755,7 +764,7 @@ addEventListener('hashchange', () => {
 
 state.language = navigator.languages.map((tag) => tag.slice(0, 2)).find((tag) => LANGUAGES.includes(tag)) ?? 'en';
 readLink();
-presets = await fetch(new URL('presets.json', import.meta.url)).then((response) => response.json());
+known = await fetch(new URL('rules.json', import.meta.url)).then((response) => response.json());
 hire();
 showAll();
 launch();

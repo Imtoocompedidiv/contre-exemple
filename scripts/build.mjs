@@ -1,8 +1,6 @@
 // Compiles the checker to WebAssembly and gathers the page in site/.
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-
-import { Checker } from '../web/checker.js';
+import { copyFileSync, cpSync, rmSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const target = 'wasm32-unknown-unknown';
@@ -14,9 +12,5 @@ execFileSync('cargo', ['build', '--release', '--package', 'contre-exemple-wasm',
 rmSync(new URL('site/', root), { recursive: true, force: true });
 cpSync(new URL('web/', root), new URL('site/', root), { recursive: true });
 copyFileSync(new URL(`target/${target}/release/contre_exemple_wasm.wasm`, root), new URL('site/checker.wasm', root));
-
-// The page needs the preset bounds before the checker is loaded.
-const checker = await Checker.load(readFileSync(new URL('site/checker.wasm', root)));
-const { rules, intact } = checker.regulation;
-const presets = { rules: Object.fromEntries(rules.map(({ name, bounds }) => [name, bounds])), intact };
-writeFileSync(new URL('site/presets.json', root), JSON.stringify(presets));
+// The bounds that expose each rule, with the lengths known within them.
+copyFileSync(new URL('data/rules.json', root), new URL('site/rules.json', root));
