@@ -41,11 +41,11 @@ const WORDS = {
 
 const NAMES_FR = {
   'all rules, no reduction': 'toutes les règles, sans réduction',
-  'all rules, a restart and a duplicate': 'toutes les règles, une panne et un doublon',
+  'all rules, a crash and a duplicate': 'toutes les règles, une panne et un doublon',
   'all rules, three terms': 'toutes les règles, trois mandats',
   'all rules, four servers': 'toutes les règles, quatre serveurs',
   'all rules, two removals': 'toutes les règles, deux retraits',
-  'all rules, two commands and two appends': 'toutes les règles, deux commandes et deux envois',
+  'all rules, two commands and two sendings': 'toutes les règles, deux commandes et deux envois',
   'all rules, bounds of the page': 'toutes les règles, bornes de la page',
 };
 
@@ -91,7 +91,7 @@ function tables(language) {
         struck ? texts.rules[struck] : words.none,
         words.steps(length),
         number(states),
-        verdict(counterpart({ struck, bounds })),
+        verdict(counterpart({ struck, bounds, length })),
         limits(bounds),
       ]),
       [3],

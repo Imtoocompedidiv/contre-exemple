@@ -15,24 +15,24 @@ Ici, l'article 12 est barré : les leaders comptent les copies d'entrées ancien
 La page présente Raft en quinze articles. Chaque ligne en retire un. Une donnée est perdue quand un leader n'a pas une entrée validée, et contredite quand deux serveurs appliquent des entrées différentes à la même ligne du journal. La colonne TLC est expliquée [plus bas](#accord-avec-tlc).
 
 <!-- rules -->
-|  | Règle barrée | Scénario le plus court | États parcourus pour le trouver | Dans la limite de |
-| --- | --- | --- | ---: | --- |
-|  | aucune | aucun | 1 173 844 | 3 serveurs, 3 mandats, 2 commandes, 2 envois d’entrées, 1 panne et 1 doublon |
-| 1 | Un serveur ne donne qu’une voix par mandat. | 14 étapes | 145 238 | 3 serveurs, 1 mandat, 2 commandes et 2 envois d’entrées |
-| 2 | Un serveur refuse sa voix au candidat dont le journal est en retard sur le sien. | 10 étapes | 609 | 3 serveurs, 2 mandats, 1 commande et 1 envoi d’entrées |
-| 3 | Un candidat devient leader avec les voix de plus de la moitié des serveurs. | 7 étapes | 438 | 3 serveurs, 2 mandats, 1 commande et 1 envoi d’entrées |
-| 4 | Un serveur qui découvre un mandat plus récent redevient suiveur. | 12 étapes | 10 438 | 3 serveurs, 3 mandats, 1 commande et 1 envoi d’entrées |
-| 5 | Un candidat qui reçoit un message du leader de son mandat se retire. | aucun | 475 990 | 3 serveurs, 3 mandats, 2 commandes, 2 envois d’entrées et 1 panne |
-| 6 | Un serveur écrit son mandat et sa voix sur disque avant de répondre. | 11 étapes | 36 456 | 3 serveurs, 2 mandats, 1 commande, 1 envoi d’entrées et 1 panne |
-| 7 | Un serveur écrit les entrées reçues sur disque avant d’en accuser réception. | 11 étapes | 2 574 | 3 serveurs, 2 mandats, 1 commande, 1 envoi d’entrées et 1 panne |
-| 8 | Un serveur refuse les entrées du leader d’un mandat passé. | 16 étapes | 250 444 | 3 serveurs, 3 mandats, 2 commandes et 2 envois d’entrées |
-| 9 | Un suiveur n’accepte des entrées que s’il possède celle qui les précède chez le leader. | 10 étapes | 1 469 | 3 serveurs, 2 mandats, 2 commandes et 1 envoi d’entrées |
-| 10 | Un suiveur n’efface que les entrées contredites par le leader. | 12 étapes | 9 767 | 3 serveurs, 2 mandats, 2 commandes et 2 envois d’entrées |
-| 11 | Une entrée est validée quand plus de la moitié des serveurs la possèdent. | 7 étapes | 254 | 3 serveurs, 2 mandats, 1 commande et 1 envoi d’entrées |
-| 12 | Un leader ne compte les copies que des entrées de son propre mandat. | 19 étapes | 87 400 | 3 serveurs, 4 mandats, 2 commandes et 1 envoi d’entrées |
-| 13 | Un suiveur ne valide rien au-delà de ce que le message reçu a vérifié. | 13 étapes | 10 683 | 3 serveurs, 2 mandats, 2 commandes et 2 envois d’entrées |
-| 14 | Un leader attend qu’un retrait soit validé avant d’en décider un autre. | 12 étapes | 840 | 3 serveurs, 2 mandats, 1 commande, 2 retraits et 1 envoi d’entrées |
-| 15 | Un leader valide une entrée de son mandat avant de retirer un serveur. | 19 étapes | 81 546 | 4 serveurs, 3 mandats, 2 retraits et 1 envoi d’entrées |
+|  | Règle barrée | Scénario le plus court | États parcourus | TLC | Dans la limite de |
+| --- | --- | --- | ---: | --- | --- |
+|  | aucune | aucun | 1 173 844 | identique | 3 serveurs, 3 mandats, 2 commandes, 2 envois d’entrées, 1 panne et 1 doublon |
+| 1 | Un serveur ne donne qu’une voix par mandat. | 14 étapes | 145 238 | identique | 3 serveurs, 1 mandat, 2 commandes et 2 envois d’entrées |
+| 2 | Un serveur refuse sa voix au candidat dont le journal est en retard sur le sien. | 10 étapes | 609 | identique | 3 serveurs, 2 mandats, 1 commande et 1 envoi d’entrées |
+| 3 | Un candidat devient leader avec les voix de plus de la moitié des serveurs. | 7 étapes | 438 | identique | 3 serveurs, 2 mandats, 1 commande et 1 envoi d’entrées |
+| 4 | Un serveur qui découvre un mandat plus récent redevient suiveur. | 12 étapes | 10 438 | identique | 3 serveurs, 3 mandats, 1 commande et 1 envoi d’entrées |
+| 5 | Un candidat qui reçoit un message du leader de son mandat se retire. | aucun | 475 990 | identique | 3 serveurs, 3 mandats, 2 commandes, 2 envois d’entrées et 1 panne |
+| 6 | Un serveur écrit son mandat et sa voix sur disque avant de répondre. | 11 étapes | 36 456 | identique | 3 serveurs, 2 mandats, 1 commande, 1 envoi d’entrées et 1 panne |
+| 7 | Un serveur écrit les entrées reçues sur disque avant d’en accuser réception. | 11 étapes | 2 574 | identique | 3 serveurs, 2 mandats, 1 commande, 1 envoi d’entrées et 1 panne |
+| 8 | Un serveur refuse les entrées du leader d’un mandat passé. | 16 étapes | 250 444 | identique | 3 serveurs, 3 mandats, 2 commandes et 2 envois d’entrées |
+| 9 | Un suiveur n’accepte des entrées que s’il possède celle qui les précède chez le leader. | 10 étapes | 1 469 | identique | 3 serveurs, 2 mandats, 2 commandes et 1 envoi d’entrées |
+| 10 | Un suiveur n’efface que les entrées contredites par le leader. | 12 étapes | 9 767 | identique | 3 serveurs, 2 mandats, 2 commandes et 2 envois d’entrées |
+| 11 | Une entrée est validée quand plus de la moitié des serveurs la possèdent. | 7 étapes | 254 | identique | 3 serveurs, 2 mandats, 1 commande et 1 envoi d’entrées |
+| 12 | Un leader ne compte les copies que des entrées de son propre mandat. | 19 étapes | 87 400 | identique | 3 serveurs, 4 mandats, 2 commandes et 1 envoi d’entrées |
+| 13 | Un suiveur ne valide rien au-delà de ce que le message reçu a vérifié. | 13 étapes | 10 683 | identique | 3 serveurs, 2 mandats, 2 commandes et 2 envois d’entrées |
+| 14 | Un leader attend qu’un retrait soit validé avant d’en décider un autre. | 12 étapes | 840 | identique | 3 serveurs, 2 mandats, 1 commande, 2 retraits et 1 envoi d’entrées |
+| 15 | Un leader valide une entrée de son mandat avant de retirer un serveur. | 19 étapes | 81 546 | identique | 4 serveurs, 3 mandats, 2 retraits et 1 envoi d’entrées |
 <!-- end of rules -->
 
 La première ligne est le protocole complet. La recherche a parcouru tous les états dans ces bornes sans trouver de violation. Sur les autres lignes, la longueur est minimale : la recherche avance niveau par niveau depuis l'état initial et a donc examiné tous les scénarios plus courts.
@@ -46,24 +46,24 @@ On peut barrer plusieurs règles à la fois. La page prend alors les bornes de c
 Elle cherche aussi n'importe laquelle des cinq garanties de la figure 3 de l'article, ensemble ou séparément. Voici la longueur minimale pour chacune, dans les mêmes bornes. Une case vide signifie que la garantie y tient, ce qui ne dit rien de bornes plus larges.
 
 <!-- guarantees -->
-| Règle barrée | Election Safety | Leader Append-Only | Log Matching | Leader Completeness | State Machine Safety |
+|  | Election Safety | Leader Append-Only | Log Matching | Leader Completeness | State Machine Safety |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| aucune |  |  |  |  |  |
-| 1. Un serveur ne donne qu’une voix par mandat. | 6 |  | 8 |  | 14 |
-| 2. Un serveur refuse sa voix au candidat dont le journal est en retard sur le sien. |  |  |  | 10 |  |
-| 3. Un candidat devient leader avec les voix de plus de la moitié des serveurs. | 2 |  |  | 7 |  |
-| 4. Un serveur qui découvre un mandat plus récent redevient suiveur. | 6 |  |  | 12 |  |
-| 5. Un candidat qui reçoit un message du leader de son mandat se retire. |  |  |  |  |  |
-| 6. Un serveur écrit son mandat et sa voix sur disque avant de répondre. | 7 |  |  | 11 |  |
-| 7. Un serveur écrit les entrées reçues sur disque avant d’en accuser réception. |  |  |  | 11 |  |
-| 8. Un serveur refuse les entrées du leader d’un mandat passé. |  |  |  | 16 |  |
-| 9. Un suiveur n’accepte des entrées que s’il possède celle qui les précède chez le leader. |  |  | 7 | 10 |  |
-| 10. Un suiveur n’efface que les entrées contredites par le leader. |  |  |  | 12 |  |
-| 11. Une entrée est validée quand plus de la moitié des serveurs la possèdent. |  |  |  | 7 |  |
-| 12. Un leader ne compte les copies que des entrées de son propre mandat. |  |  |  | 19 |  |
-| 13. Un suiveur ne valide rien au-delà de ce que le message reçu a vérifié. |  |  |  |  | 13 |
-| 14. Un leader attend qu’un retrait soit validé avant d’en décider un autre. |  |  |  | 12 |  |
-| 15. Un leader valide une entrée de son mandat avant de retirer un serveur. | 21 |  |  | 19 |  |
+| avec tous les articles |  |  |  |  |  |
+| sans l’article 1 | 6 |  | 8 |  | 14 |
+| sans l’article 2 |  |  |  | 10 |  |
+| sans l’article 3 | 2 |  |  | 7 |  |
+| sans l’article 4 | 6 |  |  | 12 |  |
+| sans l’article 5 |  |  |  |  |  |
+| sans l’article 6 | 7 |  |  | 11 |  |
+| sans l’article 7 |  |  |  | 11 |  |
+| sans l’article 8 |  |  |  | 16 |  |
+| sans l’article 9 |  |  | 7 | 10 |  |
+| sans l’article 10 |  |  |  | 12 |  |
+| sans l’article 11 |  |  |  | 7 |  |
+| sans l’article 12 |  |  |  | 19 |  |
+| sans l’article 13 |  |  |  |  | 13 |
+| sans l’article 14 |  |  |  | 12 |  |
+| sans l’article 15 | 21 |  |  | 19 |  |
 <!-- end of guarantees -->
 
 Leader Append-Only ne se rompt jamais. Dans ce modèle, un leader ignore les entrées que d'autres lui envoient, et ce comportement ne figure pas parmi les articles.
@@ -97,21 +97,21 @@ La première est le tableau ci-dessus, dans les mêmes bornes : TLC trouve la m�
 | toutes les règles, deux retraits | 38 672 | 188 671 | 20 | identique |
 | toutes les règles, deux commandes et deux envois | 99 416 | 521 304 | 19 | identique |
 | toutes les règles, bornes de la page | 1 173 844 | 8 035 987 | 20 | identique |
-| 1. Un serveur ne donne qu’une voix par mandat. | 5 468 | 22 441 | 15 | identique |
-| 2. Un serveur refuse sa voix au candidat dont le journal est en retard sur le sien. | 648 | 2 478 | 12 | identique |
-| 3. Un candidat devient leader avec les voix de plus de la moitié des serveurs. | 619 | 2 373 | 11 | identique |
-| 4. Un serveur qui découvre un mandat plus récent redevient suiveur. | 1 426 | 5 060 | 13 | identique |
-| 5. Un candidat qui reçoit un message du leader de son mandat se retire. | 610 | 2 339 | 12 | identique |
-| 6. Un serveur écrit son mandat et sa voix sur disque avant de répondre. | 67 189 | 474 744 | 18 | identique |
-| 7. Un serveur écrit les entrées reçues sur disque avant d’en accuser réception. | 2 731 | 11 252 | 13 | identique |
-| 8. Un serveur refuse les entrées du leader d’un mandat passé. | 1 961 | 7 435 | 13 | identique |
-| 9. Un suiveur n’accepte des entrées que s’il possède celle qui les précède chez le leader. | 723 | 2 658 | 12 | identique |
-| 10. Un suiveur n’efface que les entrées contredites par le leader. | 3 074 | 12 810 | 15 | identique |
-| 11. Une entrée est validée quand plus de la moitié des serveurs la possèdent. | 641 | 2 474 | 12 | identique |
-| 12. Un leader ne compte les copies que des entrées de son propre mandat. | 4 910 | 23 811 | 15 | identique |
-| 13. Un suiveur ne valide rien au-delà de ce que le message reçu a vérifié. | 12 041 | 53 050 | 16 | identique |
-| 14. Un leader attend qu’un retrait soit validé avant d’en décider un autre. | 879 | 3 072 | 14 | identique |
-| 15. Un leader valide une entrée de son mandat avant de retirer un serveur. | 880 | 3 146 | 13 | identique |
+| sans l’article 1 | 5 468 | 22 441 | 15 | identique |
+| sans l’article 2 | 648 | 2 478 | 12 | identique |
+| sans l’article 3 | 619 | 2 373 | 11 | identique |
+| sans l’article 4 | 1 426 | 5 060 | 13 | identique |
+| sans l’article 5 | 610 | 2 339 | 12 | identique |
+| sans l’article 6 | 67 189 | 474 744 | 18 | identique |
+| sans l’article 7 | 2 731 | 11 252 | 13 | identique |
+| sans l’article 8 | 1 961 | 7 435 | 13 | identique |
+| sans l’article 9 | 723 | 2 658 | 12 | identique |
+| sans l’article 10 | 3 074 | 12 810 | 15 | identique |
+| sans l’article 11 | 641 | 2 474 | 12 | identique |
+| sans l’article 12 | 4 910 | 23 811 | 15 | identique |
+| sans l’article 13 | 12 041 | 53 050 | 16 | identique |
+| sans l’article 14 | 879 | 3 072 | 14 | identique |
+| sans l’article 15 | 880 | 3 146 | 13 | identique |
 <!-- end of tlc -->
 
 TLC compte l'état initial parmi les états engendrés et numérote les profondeurs à partir de un. Le script retranche donc un à ces deux nombres. La première version du modèle TLA+ donnait un autre nombre de transitions dans les trois cas avec retraits, avec 394 d'écart sur 188 671 dans le plus grand, alors que les états, les profondeurs et les longueurs coïncidaient. La cause était dans la spécification : TLC traite une disjonction dans une action comme des branches séparées et engendrait le même retrait une fois par branche. Évaluer la condition dans un `IF` a supprimé les doublons.

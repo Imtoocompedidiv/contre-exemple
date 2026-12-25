@@ -36,7 +36,7 @@
    "seconds": 28
   },
   {
-   "name": "all rules, a restart and a duplicate",
+   "name": "all rules, a crash and a duplicate",
    "looksFor": "states",
    "strike": [],
    "bounds": {
@@ -152,7 +152,7 @@
    "seconds": 8.6
   },
   {
-   "name": "all rules, two commands and two appends",
+   "name": "all rules, two commands and two sendings",
    "looksFor": "states",
    "strike": [],
    "bounds": {

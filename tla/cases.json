@@ -1,11 +1,11 @@
 {
  "cases": [
   {"name":"all rules, no reduction","looksFor":"states","strike":[],"bounds":{"servers":3,"terms":2,"commands":1,"changes":0,"appends":1,"restarts":0,"duplicates":0},"goal":"all","sweep":false,"symmetry":false},
-  {"name":"all rules, a restart and a duplicate","looksFor":"states","strike":[],"bounds":{"servers":3,"terms":2,"commands":1,"changes":0,"appends":1,"restarts":1,"duplicates":1},"goal":"all","sweep":true,"symmetry":false},
+  {"name":"all rules, a crash and a duplicate","looksFor":"states","strike":[],"bounds":{"servers":3,"terms":2,"commands":1,"changes":0,"appends":1,"restarts":1,"duplicates":1},"goal":"all","sweep":true,"symmetry":false},
   {"name":"all rules, three terms","looksFor":"states","strike":[],"bounds":{"servers":3,"terms":3,"commands":1,"changes":0,"appends":1,"restarts":0,"duplicates":0},"goal":"all","sweep":true,"symmetry":false},
   {"name":"all rules, four servers","looksFor":"states","strike":[],"bounds":{"servers":4,"terms":2,"commands":1,"changes":0,"appends":1,"restarts":0,"duplicates":0},"goal":"all","sweep":true,"symmetry":true},
   {"name":"all rules, two removals","looksFor":"states","strike":[],"bounds":{"servers":3,"terms":3,"commands":1,"changes":2,"appends":2,"restarts":0,"duplicates":0},"goal":"all","sweep":true,"symmetry":true},
-  {"name":"all rules, two commands and two appends","looksFor":"states","strike":[],"bounds":{"servers":3,"terms":3,"commands":2,"changes":0,"appends":2,"restarts":0,"duplicates":0},"goal":"all","sweep":true,"symmetry":true},
+  {"name":"all rules, two commands and two sendings","looksFor":"states","strike":[],"bounds":{"servers":3,"terms":3,"commands":2,"changes":0,"appends":2,"restarts":0,"duplicates":0},"goal":"all","sweep":true,"symmetry":true},
   {"name":"all rules, bounds of the page","looksFor":"states","strike":[],"bounds":{"servers":3,"terms":3,"commands":2,"changes":0,"appends":2,"restarts":1,"duplicates":1},"goal":"all","sweep":true,"symmetry":true,"large":true},
   {"name":"without one-vote","looksFor":"states","strike":["one-vote"],"bounds":{"servers":3,"terms":1,"commands":1,"changes":0,"appends":1,"restarts":0,"duplicates":0},"goal":"none","sweep":true,"symmetry":true},
   {"name":"without up-to-date","looksFor":"states","strike":["up-to-date"],"bounds":{"servers":3,"terms":2,"commands":1,"changes":0,"appends":1,"restarts":0,"duplicates":0},"goal":"none","sweep":true,"symmetry":true},
