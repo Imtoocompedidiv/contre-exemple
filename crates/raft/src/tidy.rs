@@ -129,7 +129,7 @@ impl Links {
                         before[k] |= 1 << j;
                     }
                 }
-                for (j, &(_, ref between)) in events.iter().enumerate().skip(k + 1) {
+                for (j, (_, between)) in events.iter().enumerate().skip(k + 1) {
                     if !in_flight(state_before(j), message) && in_flight(between, message) {
                         before[j] |= 1 << k;
                     }

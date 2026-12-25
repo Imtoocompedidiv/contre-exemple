@@ -16,7 +16,7 @@ jobs:
     name: Checker
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --check
       - run: cargo clippy --release --all-targets -- --deny warnings
@@ -27,13 +27,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: Swatinem/rust-cache@v2
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 11
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: tla/.cache
           key: tla2tools-1.7.4
@@ -42,7 +42,7 @@ jobs:
         env:
           JAVA_HEAP: 4g
           TLC_WORKERS: auto
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: tlc
           path: data/tlc.json

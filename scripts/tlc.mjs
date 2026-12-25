@@ -152,6 +152,7 @@ for (const test of cases) {
 }
 
 if (options.includes('--write')) {
+  mkdirSync(join(root, 'data'), { recursive: true });
   const machine = `${cpus()[0].model.trim()}, ${process.platform}`;
   writeFileSync(join(root, 'data', 'tlc.json'), `${JSON.stringify({ tlc: RELEASE, machine, results }, null, 1)}\n`);
 }

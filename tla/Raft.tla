@@ -264,11 +264,13 @@ ChangeMembership(s, removed) ==
         settled == \A i \in (v.commit + 1)..Len(v.log) :
                         v.log[i].command.kind = "client"
         established == \E i \in 1..v.commit : TermAt(v.log, i) = v.term
+        allowed == /\ settled \/ ~Applies("one-change")
+                   /\ established \/ ~Applies("change-own-term")
     IN  /\ v.role = "leader"
         /\ changesLeft > 0
-        /\ removed \in Members(v.log) \ {s}
-        /\ settled \/ ~Applies("one-change")
-        /\ established \/ ~Applies("change-own-term")
+        \* TLC would take the disjunctions as separate branches of the action
+        \* and generate the same step several times. An IF is evaluated once.
+        /\ removed \in IF allowed THEN Members(v.log) \ {s} ELSE {}
         /\ changesLeft' = changesLeft - 1
         /\ UNCHANGED <<commands, appendsLeft, restartsLeft, duplicatesLeft>>
         /\ Settle(s, CountReplicas(s, [v EXCEPT !.log =
