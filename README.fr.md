@@ -41,7 +41,9 @@ La première ligne est le protocole complet. La recherche a parcouru tous les é
 
 **L'article 15 vient d'un vrai bug.** Les changements de serveurs un par un de la [thèse de Diego Ongaro](https://github.com/ongardie/dissertation) pouvaient perdre des entrées validées. Huanchen Zhang a trouvé la faille pendant un projet de cours et [Ongaro l'a annoncée en juillet 2015](https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E) avec le correctif : un leader doit d'abord valider une entrée de son propre mandat. Sans cet article, le vérificateur trouve un scénario à quatre serveurs et deux retraits, l'un des types décrits dans l'annonce.
 
-La page cherche aussi n'importe laquelle des cinq garanties de la figure 3 de l'article, ensemble ou séparément. Voici la longueur minimale pour chacune, dans les mêmes bornes. Une case vide signifie que la garantie y tient, ce qui ne dit rien de bornes plus larges.
+On peut barrer plusieurs règles à la fois. La page prend alors les bornes de celle dont le scénario est le plus court.
+
+Elle cherche aussi n'importe laquelle des cinq garanties de la figure 3 de l'article, ensemble ou séparément. Voici la longueur minimale pour chacune, dans les mêmes bornes. Une case vide signifie que la garantie y tient, ce qui ne dit rien de bornes plus larges.
 
 <!-- guarantees -->
 | Règle barrée | Election Safety | Leader Append-Only | Log Matching | Leader Completeness | State Machine Safety |

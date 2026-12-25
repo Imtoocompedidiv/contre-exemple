@@ -41,7 +41,9 @@ The first row is the full protocol. The search visited every state within those 
 
 **Article 15 comes from a real bug.** The single-server membership changes of [Diego Ongaro's dissertation](https://github.com/ongardie/dissertation) could lose committed entries. The flaw was found by Huanchen Zhang during a class project and [announced by Ongaro in July 2015](https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E) with the fix: a leader must first commit an entry of its own term. Without that article, the checker finds a scenario with four servers and two removals, one of the kinds described in the announcement.
 
-The page can also look for any of the five guarantees of figure 3 of the paper, together or one at a time. These are the shortest lengths for each, within the same bounds. An empty cell means that the guarantee holds there, which says nothing about larger bounds.
+Several rules can be struck out together. The page then uses the bounds of the one whose scenario is the shortest.
+
+It can also look for any of the five guarantees of figure 3 of the paper, together or one at a time. These are the shortest lengths for each, within the same bounds. An empty cell means that the guarantee holds there, which says nothing about larger bounds.
 
 <!-- guarantees -->
 | Rule struck out | Election Safety | Leader Append-Only | Log Matching | Leader Completeness | State Machine Safety |

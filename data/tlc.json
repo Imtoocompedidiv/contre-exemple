@@ -4,7 +4,7 @@
   "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar",
   "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
  },
- "machine": "Intel(R) Xeon(R) 6973P-C, linux",
+ "machine": "AMD EPYC 7763 64-Core Processor, linux",
  "results": [
   {
    "name": "all rules, no reduction",
@@ -33,7 +33,7 @@
     "depth": 18
    },
    "agree": true,
-   "seconds": 27.5
+   "seconds": 28
   },
   {
    "name": "all rules, a restart and a duplicate",
@@ -62,7 +62,7 @@
     "depth": 13
    },
    "agree": true,
-   "seconds": 6.5
+   "seconds": 6.4
   },
   {
    "name": "all rules, three terms",
@@ -120,7 +120,7 @@
     "depth": 16
    },
    "agree": true,
-   "seconds": 3.1
+   "seconds": 3
   },
   {
    "name": "all rules, two removals",
@@ -149,7 +149,7 @@
     "depth": 20
    },
    "agree": true,
-   "seconds": 9.9
+   "seconds": 8.6
   },
   {
    "name": "all rules, two commands and two appends",
@@ -178,7 +178,7 @@
     "depth": 19
    },
    "agree": true,
-   "seconds": 18.4
+   "seconds": 18.2
   },
   {
    "name": "all rules, bounds of the page",
@@ -208,7 +208,7 @@
     "depth": 20
    },
    "agree": true,
-   "seconds": 143.3
+   "seconds": 173.4
   },
   {
    "name": "without one-vote",
@@ -239,7 +239,7 @@
     "depth": 15
    },
    "agree": true,
-   "seconds": 3.4
+   "seconds": 3.1
   },
   {
    "name": "without up-to-date",
@@ -270,7 +270,7 @@
     "depth": 12
    },
    "agree": true,
-   "seconds": 2.1
+   "seconds": 2
   },
   {
    "name": "without election-majority",
@@ -301,7 +301,7 @@
     "depth": 11
    },
    "agree": true,
-   "seconds": 2
+   "seconds": 1.9
   },
   {
    "name": "without step-down",
@@ -332,7 +332,7 @@
     "depth": 13
    },
    "agree": true,
-   "seconds": 2.4
+   "seconds": 2.1
   },
   {
    "name": "without candidate-yields",
@@ -363,7 +363,7 @@
     "depth": 12
    },
    "agree": true,
-   "seconds": 2
+   "seconds": 1.9
   },
   {
    "name": "without persist-vote",
@@ -394,7 +394,7 @@
     "depth": 18
    },
    "agree": true,
-   "seconds": 12.3
+   "seconds": 10.5
   },
   {
    "name": "without persist-log",
@@ -425,7 +425,7 @@
     "depth": 13
    },
    "agree": true,
-   "seconds": 2.4
+   "seconds": 2.5
   },
   {
    "name": "without refuse-stale",
@@ -456,7 +456,7 @@
     "depth": 13
    },
    "agree": true,
-   "seconds": 2.4
+   "seconds": 2.3
   },
   {
    "name": "without check-previous",
@@ -580,7 +580,7 @@
     "depth": 15
    },
    "agree": true,
-   "seconds": 2.9
+   "seconds": 3.3
   },
   {
    "name": "without commit-verified",
@@ -611,7 +611,7 @@
     "depth": 16
    },
    "agree": true,
-   "seconds": 4.4
+   "seconds": 4.3
   },
   {
    "name": "without one-change",
@@ -642,7 +642,7 @@
     "depth": 14
    },
    "agree": true,
-   "seconds": 2.4
+   "seconds": 2.1
   },
   {
    "name": "without change-own-term",
@@ -674,6 +674,38 @@
    },
    "agree": true,
    "seconds": 2.1
+  },
+  {
+   "name": "without candidate-yields, bounds of the page",
+   "looksFor": "states",
+   "strike": [
+    "candidate-yields"
+   ],
+   "bounds": {
+    "servers": 3,
+    "terms": 3,
+    "commands": 2,
+    "changes": 0,
+    "appends": 2,
+    "restarts": 1,
+    "duplicates": 0
+   },
+   "goal": "data",
+   "sweep": true,
+   "symmetry": true,
+   "large": true,
+   "ours": {
+    "states": 475990,
+    "transitions": 2725022,
+    "depth": 21
+   },
+   "tlc": {
+    "states": 475990,
+    "transitions": 2725022,
+    "depth": 21
+   },
+   "agree": true,
+   "seconds": 55.4
   },
   {
    "name": "shortest scenario without one-vote",
@@ -731,7 +763,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 2.3
+   "seconds": 2.1
   },
   {
    "name": "shortest scenario without election-majority",
@@ -760,7 +792,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 2
+   "seconds": 1.9
   },
   {
    "name": "shortest scenario without step-down",
@@ -789,7 +821,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 4.4
+   "seconds": 4.2
   },
   {
    "name": "shortest scenario without persist-vote",
@@ -818,7 +850,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 5.3
+   "seconds": 5.4
   },
   {
    "name": "shortest scenario without persist-log",
@@ -847,7 +879,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 2.9
+   "seconds": 2.7
   },
   {
    "name": "shortest scenario without refuse-stale",
@@ -876,7 +908,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 29.2
+   "seconds": 32.8
   },
   {
    "name": "shortest scenario without check-previous",
@@ -905,7 +937,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 2.2
+   "seconds": 2.3
   },
   {
    "name": "shortest scenario without keep-matching",
@@ -934,7 +966,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 3.8
+   "seconds": 3.9
   },
   {
    "name": "shortest scenario without commit-majority",
@@ -963,7 +995,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 1.8
+   "seconds": 1.6
   },
   {
    "name": "shortest scenario without commit-own-term",
@@ -992,7 +1024,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 15
+   "seconds": 17.5
   },
   {
    "name": "shortest scenario without commit-verified",
@@ -1021,7 +1053,7 @@
     "property": "StateMachineSafety"
    },
    "agree": true,
-   "seconds": 4.1
+   "seconds": 4.2
   },
   {
    "name": "shortest scenario without one-change",
@@ -1050,7 +1082,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 2.1
+   "seconds": 2
   },
   {
    "name": "shortest scenario without change-own-term",
@@ -1079,7 +1111,7 @@
     "property": "LeaderCompleteness"
    },
    "agree": true,
-   "seconds": 21.2
+   "seconds": 22.2
   }
  ]
 }
