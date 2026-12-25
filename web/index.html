@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contre-exemple</title>
+    <meta name="description" content="Strike out a rule of Raft: a model checker running in your browser finds the shortest scenario in which committed data is lost.">
+    <meta property="og:title" content="Contre-exemple">
+    <meta property="og:description" content="Strike out a rule of Raft: a model checker running in your browser finds the shortest scenario in which committed data is lost.">
+    <meta property="og:image" content="https://imtoocompedidiv.github.io/contre-exemple/preview.png">
+    <meta name="theme-color" content="#eaeee8">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/old-standard-tt-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Contre-exemple</h1>
+      <p id="intro"></p>
+      <nav id="languages"></nav>
+    </header>
+    <main>
+      <section id="regulation" aria-labelledby="regulation-title"></section>
+      <section id="result" aria-labelledby="verdict">
+        <div role="status">
+          <h2 id="verdict" tabindex="-1"></h2>
+          <div id="detail"></div>
+        </div>
+        <div id="conditions">
+          <details id="settings"></details>
+          <div id="actions"></div>
+        </div>
+        <div id="scenario">
+          <div id="chart"></div>
+          <div id="reader"></div>
+        </div>
+        <div id="legend"></div>
+        <div id="state"></div>
+        <div id="story"></div>
+      </section>
+    </main>
+    <footer id="notes"></footer>
+    <button type="button" id="summary" hidden></button>
+    <noscript>
+      <p>This page runs a model checker in your browser and needs JavaScript. Cette page fait tourner un vérificateur de modèles dans votre navigateur et demande JavaScript.</p>
+    </noscript>
+  </body>
+</html>

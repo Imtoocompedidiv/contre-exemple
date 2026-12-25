@@ -2,9 +2,18 @@
 
 export const LANGUAGES = ['fr', 'en'];
 
-const PAPER = 'https://raft.github.io/raft.pdf';
-const THESIS = 'https://github.com/ongardie/dissertation';
-const RAFT_DEV = 'https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E';
+const PAPER = {
+  address: 'https://raft.github.io/raft.pdf',
+  title: 'Ongaro, Ousterhout, In Search of an Understandable Consensus Algorithm, 2014',
+};
+const THESIS = {
+  address: 'https://github.com/ongardie/dissertation',
+  title: 'Ongaro, Consensus: Bridging Theory and Practice, 2014',
+};
+const RAFT_DEV = {
+  address: 'https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E',
+  title: 'Ongaro, raft-dev, 10.7.2015',
+};
 
 // Where each rule comes from.
 export const SOURCES = {
@@ -21,8 +30,8 @@ export const SOURCES = {
   'commit-majority': ['§5.3', PAPER],
   'commit-own-term': ['§5.4.2', PAPER],
   'commit-verified': ['fig. 2', PAPER],
-  'one-change': ['Ongaro, §4.1', THESIS],
-  'change-own-term': ['raft-dev, 2015', RAFT_DEV],
+  'one-change': ['§4.1', THESIS],
+  'change-own-term': ['2015', RAFT_DEV],
 };
 
 export const TITLES = [
@@ -35,6 +44,8 @@ export const TITLES = [
 
 const fr = {
   locale: 'fr-FR',
+  name: 'Français',
+  and: 'et',
   title: 'Contre-exemple',
   description:
     'Barrez une règle de Raft : un vérificateur de modèles, dans votre navigateur, trouve le plus court scénario où une donnée validée se perd.',
@@ -45,7 +56,7 @@ const fr = {
   regulationHint: 'Un clic barre un article, un autre le rétablit.',
   restoreAll: 'Tout rétablir',
   article: (n) => `Art. ${n}`,
-  strike: (n) => `Barrer l’article ${n}`,
+  part: (n) => `Titre ${n}.`,
   titles: {
     elections: 'Des élections',
     disk: 'De ce qui survit à une panne',
@@ -102,8 +113,7 @@ const fr = {
     'state-machine-safety': 'deux entrées différentes appliquées à la même ligne',
   },
   bounds: 'Bornes',
-  boundsAuto: 'choisies d’après les articles barrés',
-  boundsManual: 'fixées par vous',
+  boundsLine: (list) => `${list}, pertes de messages sans limite.`,
   boundsReset: 'Revenir aux bornes automatiques',
   boundsHint:
     'Chaque borne limite ce qui peut arriver dans un même scénario. Les messages perdus n’en ont pas : un message qui n’arrive jamais est un message perdu, et le vérificateur l’envisage toujours.',
@@ -146,6 +156,10 @@ const fr = {
   withAll: 'Avec tous les articles',
   minimal: (states, time) => `Aucun scénario plus court n’existe dans ces bornes. ${states} états distincts examinés en ${time}.`,
   replayed: 'Chaque étape a été rejouée et confirmée par une seconde implémentation, indépendante du vérificateur.',
+  idle: (numbers) =>
+    numbers.length === 1
+      ? `L’article ${numbers[0]}, barré lui aussi, ne joue aucun rôle dans ce scénario.`
+      : `Les articles ${listed(numbers, 'et')}, barrés eux aussi, ne jouent aucun rôle dans ce scénario.`,
   replayFailed: (reason) => `Le contrôle indépendant refuse ce scénario (${reason}). C’est un défaut du programme, merci de le signaler.`,
   verdictHolds: (rules, goal) => `${rules}, ${goal}.`,
   holdsGoals: {
@@ -185,7 +199,9 @@ const fr = {
   play: 'Lire',
   pause: 'Pause',
   story: 'Récit',
-  state: 'État des serveurs',
+  stateAfter: (n) => `État des serveurs après l’étape ${n}`,
+  changed: 'modifié',
+  votesFrom: (servers) => `voix de ${servers}`,
   columns: { server: 'Serveur', role: 'Rôle', term: 'Mandat', vote: 'Voix donnée à', log: 'Journal', commit: 'Validé jusqu’à' },
   roles: { follower: 'suiveur', candidate: 'candidat', leader: 'leader' },
   nobody: 'personne',
@@ -205,9 +221,11 @@ const fr = {
     stored: 'entrée enregistrée',
     committed: 'entrée validée',
     restart: 'panne et redémarrage',
+    term: 'début du mandat 2',
     missed: 'l’article barré manque ici',
   },
-  termShort: (n) => `m. ${n}`,
+  termShort: (n) => `m. ${n}`,
+  termTag: (n) => `m${n}`,
   notesTitle: 'Ce que ce résultat vaut',
   notes: [
     'La recherche est exhaustive dans les bornes affichées, et seulement là. Elle avance niveau par niveau depuis l’état initial : le premier scénario trouvé est donc de longueur minimale. Un protocole qui tient dans ces bornes n’est pas démontré pour autant dans le cas général.',
@@ -216,10 +234,13 @@ const fr = {
   ],
   credits: 'Conçu et écrit par Claude (Anthropic) sur le compte de JD, décembre 2026. Raft est l’œuvre de Diego Ongaro et John Ousterhout.',
   repository: 'Tableau de comparaison, modèle et limites',
+  readme: 'https://github.com/Imtoocompedidiv/contre-exemple/blob/main/README.fr.md',
 };
 
 const en = {
   locale: 'en-GB',
+  name: 'English',
+  and: 'and',
   title: 'Contre-exemple',
   description:
     'Strike out a rule of Raft: a model checker running in your browser finds the shortest scenario in which committed data is lost.',
@@ -230,7 +251,7 @@ const en = {
   regulationHint: 'One click strikes an article out, another restores it.',
   restoreAll: 'Restore all',
   article: (n) => `Art. ${n}`,
-  strike: (n) => `Strike out article ${n}`,
+  part: (n) => `Part ${n}.`,
   titles: {
     elections: 'Elections',
     disk: 'What survives a crash',
@@ -287,8 +308,7 @@ const en = {
     'state-machine-safety': 'two different entries applied at the same line',
   },
   bounds: 'Bounds',
-  boundsAuto: 'chosen from the articles struck out',
-  boundsManual: 'set by you',
+  boundsLine: (list) => `${list}, message losses without limit.`,
   boundsReset: 'Back to automatic bounds',
   boundsHint:
     'Each bound limits what may happen within one scenario. Lost messages have none: a message that never arrives is a lost message, and the checker always considers it.',
@@ -331,6 +351,10 @@ const en = {
   withAll: 'With every article',
   minimal: (states, time) => `No shorter scenario exists within these bounds. ${states} distinct states examined in ${time}.`,
   replayed: 'Each step was replayed and confirmed by a second implementation, independent of the checker.',
+  idle: (numbers) =>
+    numbers.length === 1
+      ? `Article ${numbers[0]}, also struck out, plays no part in this scenario.`
+      : `Articles ${listed(numbers, 'and')}, also struck out, play no part in this scenario.`,
   replayFailed: (reason) => `The independent check rejects this scenario (${reason}). This is a defect in the program, please report it.`,
   verdictHolds: (rules, goal) => `${rules}, ${goal}.`,
   holdsGoals: {
@@ -370,7 +394,9 @@ const en = {
   play: 'Play',
   pause: 'Pause',
   story: 'Account',
-  state: 'State of the servers',
+  stateAfter: (n) => `State of the servers after step ${n}`,
+  changed: 'changed',
+  votesFrom: (servers) => `votes of ${servers}`,
   columns: { server: 'Server', role: 'Role', term: 'Term', vote: 'Voted for', log: 'Log', commit: 'Committed up to' },
   roles: { follower: 'follower', candidate: 'candidate', leader: 'leader' },
   nobody: 'nobody',
@@ -390,9 +416,11 @@ const en = {
     stored: 'entry stored',
     committed: 'entry committed',
     restart: 'crash and restart',
+    term: 'start of term 2',
     missed: 'the struck article is missed here',
   },
-  termShort: (n) => `t. ${n}`,
+  termShort: (n) => `t. ${n}`,
+  termTag: (n) => `t${n}`,
   notesTitle: 'What this result is worth',
   notes: [
     'The search is exhaustive within the bounds shown, and only there. It moves level by level from the initial state, so the first scenario it finds has minimal length. A protocol that holds within these bounds is not thereby proved in general.',
@@ -401,6 +429,7 @@ const en = {
   ],
   credits: 'Designed and written by Claude (Anthropic) on JD’s account, December 2026. Raft is the work of Diego Ongaro and John Ousterhout.',
   repository: 'Comparison table, model and limits',
+  readme: 'https://github.com/Imtoocompedidiv/contre-exemple#readme',
 };
 
 export const STRINGS = { fr, en };
@@ -409,7 +438,9 @@ export function listed(items, and) {
   return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${and} ${items.at(-1)}`;
 }
 
-// French puts a thin no-break space before its high punctuation.
+// Keeps numbers next to the word they qualify and, in French, puts a thin
+// no-break space before high punctuation.
 export function typeset(text, language) {
-  return language === 'fr' ? text.replace(/ ([:;?!»])/g, '\u202f$1').replace(/« /g, '«\u202f') : text;
+  const joined = text.replace(/(mandat|ligne|étape|article|articles|term|line|step) (\d)/g, '$1\u00a0$2');
+  return language === 'fr' ? joined.replace(/ ([:;?!])/g, '\u202f$1') : joined;
 }

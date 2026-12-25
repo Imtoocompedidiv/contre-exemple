@@ -27,6 +27,7 @@ export function initialState(bounds) {
     used: { commands: 0, changes: 0, appends: 0, restarts: 0, duplicates: 0 },
     reigns: [],
     messages: 0,
+    clock: 0,
   };
 }
 
@@ -72,6 +73,7 @@ class Turn {
 
   take() {
     this.require(this.server, 'no such server');
+    this.state.clock += 1;
     this[this.step.kind]();
     this.state.servers.forEach((server, s) => {
       if (server.role === 'leader' && !this.state.reigns.some((r) => r.term === server.term && r.server === s)) {
@@ -86,7 +88,7 @@ class Turn {
   send(message) {
     let flight = this.state.network.find((other) => same(other.message, message));
     if (!flight) {
-      flight = { id: this.state.messages++, message };
+      flight = { id: this.state.messages++, sentAt: this.state.clock, message };
       this.state.network.push(flight);
     }
     this.sent.push(flight);
@@ -291,10 +293,15 @@ class Turn {
 
     const start = Math.min(previous, server.log.length);
     const old = clone(server.log);
+    const mistaken = [];
     if (!this.applies('keep-matching')) server.log.length = start;
     entries.forEach((entry, k) => {
       const index = start + k + 1;
-      if (termAt(server.log, index) === entry.term) return;
+      if (termAt(server.log, index) === entry.term) {
+        const found = server.log[index - 1];
+        if (!same(found, entry)) mistaken.push({ index, entry, found });
+        return;
+      }
       server.log.length = Math.min(server.log.length, index - 1);
       server.log.push(entry);
     });
@@ -308,6 +315,7 @@ class Turn {
       received: entries,
       erased: missing(old, server.log),
       stored: missing(server.log, old),
+      mistaken,
     });
 
     const verified = previous + entries.length;
