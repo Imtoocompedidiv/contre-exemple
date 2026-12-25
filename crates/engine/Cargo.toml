@@ -1,0 +1,6 @@
+[package]
+name = "engine"
+description = "Explicit-state breadth-first model checker, independent of any protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
